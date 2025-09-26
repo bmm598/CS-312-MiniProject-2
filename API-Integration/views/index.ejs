@@ -1,0 +1,44 @@
+<%- include("partials/header.ejs") %>
+<body>
+    <div class="body-container">
+        <% if(locals.cityName) { %>
+        <div class="body-object">
+            <h2><%=cityName%></h2>
+            <% weather.forEach(time=> { %>
+                <ul>
+                    <li>
+                        <small>
+                        <%=time.dt_txt %>
+                        </small>
+                        <h4>
+                            Temperature: <%=time.main.temp%>&deg;F
+                        </h4>
+                        <h4>
+                            Feels Like: <%=time.main.feels_like%>&deg;F
+                        </h4>
+                        <h4>
+                            Conditions: <%=time.weather[0].main %>
+                        </h4>
+                        <p>
+                            <%=time.weather[0].description %>
+                        </p>
+                        <h4>
+                            Humidity: <%=time.main.humidity %>%
+                        </h4>
+                    </li>
+                </ul>
+            <% }); %>
+        </div>
+        <% } %>
+        <div class="body-object">
+            <h2>What is tomorrow's weather?</h2>
+            <form method="POST" action="/weather">
+                <input type="text" name="city" placeholder="City* e.g. Flagstaff" required>
+                <input type="text" name="state" placeholder="State* e.g. Arizona" required>
+                <input type="text" name="country" placeholder="Country* e.g. US" required>
+                <input type="submit" name="submit" value="Submit">
+            </form>
+        </div>
+    </div>
+</body>
+<%- include("partials/footer.ejs") %>
